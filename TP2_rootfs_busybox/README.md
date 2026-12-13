@@ -1,24 +1,43 @@
-# TP2 : rootfs avec BusyBox
+# TP2 — Distribution « à la main »
 
-Construction d'un système Linux minimal pour la BeagleBone Black : noyau 5.4 et rootfs BusyBox 1.36.
+On construit un mini-système GNU/Linux pour la BeagleBone Black sans outil
+d'automatisation : compilation du noyau Linux 5.4, puis d'un système de
+fichiers racine minimal basé sur BusyBox 1.36.
 
-- `configs/kernel.config` : configuration du noyau
-- `configs/busybox.config` : configuration de BusyBox
-- `rootfs/etc/` : fichiers de config du rootfs (`passwd`, `shadow`, `fstab`, `init.d/rcS`)
+## Contenu
 
-## Recompiler
+- `configs/kernel.config` — configuration du noyau Linux 5.4
+- `configs/busybox.config` — configuration de BusyBox 1.36
+- `rootfs/etc/` — fichiers de configuration du rootfs :
+  - `passwd`, `shadow` — comptes utilisateurs
+  - `fstab` — montage de `proc`, `sysfs`, `/boot` et `/tmp`
+  - `init.d/rcS` — script d'initialisation (monte les partitions, message d'accueil)
+
+Les sources du noyau et de BusyBox ne sont pas versionnées : on copie les
+`.config` ci-dessus dans l'arbre des sources correspondant.
+
+## Commandes clés
+
+Variables de compilation croisée :
 
 ```bash
 export ARCH=arm
 export CROSS_COMPILE=arm-linux-gnueabihf-
+```
 
-# dans linux-5.4, avec kernel.config copié en .config
+Noyau (dans les sources `linux-5.4`, avec `kernel.config` copié en `.config`) :
+
+```bash
 make zImage dtbs modules
 make modules_install INSTALL_MOD_PATH=<rootfs>
+```
 
-# dans busybox-1.36, avec busybox.config copié en .config
+BusyBox (dans les sources `busybox-1.36`, avec `busybox.config` copié en `.config`) :
+
+```bash
 make
 make CONFIG_PREFIX=<rootfs> install
 ```
 
-Il faut ensuite copier les bibliothèques de la toolchain et le dossier `etc/` dans le rootfs.
+On copie ensuite les bibliothèques de la toolchain et le dossier `etc/` ci-dessus
+dans le rootfs.
