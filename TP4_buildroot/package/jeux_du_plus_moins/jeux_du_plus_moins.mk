@@ -3,7 +3,7 @@
 ################################################################################
 
 JEUX_DU_PLUS_MOINS_VERSION = 1.0
-JEUX_DU_PLUS_MOINS_SITE = /home/douadi/Linux_Embarquee/TP/TP1
+JEUX_DU_PLUS_MOINS_SITE = /chemin/vers/les/sources
 JEUX_DU_PLUS_MOINS_SITE_METHOD = file
 
 define JEUX_DU_PLUS_MOINS_BUILD_CMDS
