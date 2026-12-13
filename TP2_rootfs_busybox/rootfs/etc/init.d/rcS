@@ -1,5 +1,7 @@
 #!/bin/sh
+#monte les partitions dnas le fichier fstab
 mount -a
+#affiche un msg 
 echo
 echo "Bienvenue sur mon Linux"
 echo
