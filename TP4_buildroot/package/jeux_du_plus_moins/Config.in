@@ -1,0 +1,4 @@
+config BR2_PACKAGE_JEUX_DU_PLUS_MOINS
+	bool "jeux_du_plus_moins"
+	help
+	  Jeu du plus ou moins (programme du TP1).
